@@ -3,28 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Check-In Pro | Ultra Premium</title>
+    <title>Check-In Pro | Infinity</title>
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        /* PREMIUM GOOGLE FONT */
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 
+    <style>
         :root {
-            --primary: #4f46e5;
+            --primary: #6366f1;
             --success: #10b981;
             --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-dark: #0f172a;
-            --text-light: #64748b;
-            --glass: rgba(255, 255, 255, 0.8);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text: #1e293b;
+            --border: rgba(226, 232, 240, 0.8);
+            --shadow: 0 20px 40px -10px rgba(0,0,0,0.05);
+        }
+
+        /* DARK MODE VARIABLES */
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f1f5f9;
+            --border: rgba(51, 65, 85, 0.5);
+            --shadow: 0 20px 40px -10px rgba(0,0,0,0.3);
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: radial-gradient(circle at top left, #eef2ff, #f8fafc);
-            color: var(--text-dark);
+            background: var(--bg);
+            color: var(--text);
             margin: 0;
             padding: 40px 20px;
+            transition: background 0.4s ease;
             display: flex;
             justify-content: center;
             min-height: 100vh;
@@ -32,128 +43,104 @@
 
         .container { width: 100%; max-width: 700px; }
 
-        /* PREMIUM GLASS CARDS */
-        .card {
+        /* GLASSMORPHISM CARDS */
+        .glass-card {
             background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 28px;
             padding: 32px;
-            border-radius: 30px;
-            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow);
             margin-bottom: 24px;
-            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, background 0.4s ease;
         }
 
-        /* LOGIN VIEW - STYLISH CENTER */
-        #login-view { 
-            text-align: center; 
-            padding: 60px 40px;
-            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-        }
-        .logo-premium { 
-            font-size: 36px; 
-            font-weight: 800; 
-            background: linear-gradient(to right, #4f46e5, #9333ea);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
-        }
+        /* ANIMATIONS */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: slideUp 0.5s ease forwards; }
 
-        /* INPUTS & BUTTONS */
-        input {
-            width: 100%; padding: 16px 20px; border: 2px solid #f1f5f9;
-            border-radius: 16px; font-size: 16px; margin-bottom: 20px;
-            background: #f8fafc; transition: 0.3s; box-sizing: border-box;
+        /* HEADER & UI CONTROLS */
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .controls { display: flex; gap: 12px; }
+        .icon-btn { 
+            background: var(--card-bg); border: 1px solid var(--border); 
+            color: var(--text); padding: 10px; border-radius: 12px; 
+            cursor: pointer; display: flex; align-items: center; transition: 0.2s;
         }
-        input:focus { 
-            border-color: var(--primary); 
-            background: #fff;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
-            outline: none;
-        }
+        .icon-btn:hover { background: var(--primary); color: white; transform: scale(1.1); }
 
-        .btn-premium {
-            background: var(--primary); color: white; border: none;
-            width: 100%; padding: 18px; border-radius: 16px;
-            font-size: 16px; font-weight: 700; cursor: pointer;
-            transition: 0.4s;
-            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
-        }
-        .btn-premium:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.5);
-        }
-
-        /* DASHBOARD HEADER */
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; }
-        .user-pill { background: #eef2ff; color: var(--primary); padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 700; }
-        .btn-logout { background: #fee2e2; color: #ef4444; border: none; padding: 10px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 13px;}
-
-        /* HABIT SECTION */
-        .habit-section { margin-bottom: 35px; }
-        .habit-title { 
-            font-size: 20px; font-weight: 800; margin-bottom: 18px; 
-            display: flex; align-items: center; justify-content: space-between; 
-        }
-        .time-badge { font-size: 12px; color: var(--success); background: #ecfdf5; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
-
-        /* THE 30-DAY GRID - NEUMORPHIC LOOK */
+        /* HABIT GRID & STREAK */
+        .habit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .streak-pill { background: #fef3c7; color: #d97706; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+        
         .grid-30 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
         .day-box { 
-            aspect-ratio: 1; background: #f1f5f9; border-radius: 10px; 
+            aspect-ratio: 1; background: var(--border); border-radius: 10px; 
             display: flex; align-items: center; justify-content: center; 
-            font-size: 12px; font-weight: 800; color: #94a3b8; cursor: pointer; transition: 0.3s ease;
-            border: 1px solid transparent;
+            font-size: 11px; font-weight: 800; color: var(--text); cursor: pointer; transition: 0.3s;
         }
-        .day-box:hover { background: #e2e8f0; transform: scale(1.05); }
-        .day-box.active { 
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
-            color: white; transform: scale(1.1); 
-            box-shadow: 0 8px 15px -3px rgba(16, 185, 129, 0.4);
-            border-color: #fff;
-        }
+        .day-box.active { background: var(--success); color: white; transform: scale(1.1); box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3); }
 
-        /* CHART CONTAINER */
-        .chart-wrap { height: 280px; margin-top: 25px; padding: 10px; }
+        /* INPUT & ACTION */
+        input { 
+            width: 100%; padding: 16px; background: var(--bg); border: 2px solid var(--border); 
+            border-radius: 16px; color: var(--text); font-family: inherit; font-size: 15px; outline: none; transition: 0.3s; box-sizing: border-box;
+        }
+        input:focus { border-color: var(--primary); }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 16px 24px; border-radius: 16px; font-weight: 800; cursor: pointer; width: 100%; transition: 0.3s; box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.5); }
+
+        #dashboard-view { display: none; }
+        .chart-wrap { height: 250px; margin-top: 20px; }
     </style>
 </head>
-<body>
+<body data-theme="light">
 
 <div class="container">
-    <div id="login-view" class="card">
-        <div class="logo-premium">Check-In Pro</div>
-        <p style="color: var(--text-light); margin-bottom: 35px; font-size: 16px;">The ultimate 30-day performance system.</p>
-        <input type="text" id="username" placeholder="Enter your full name">
-        <button class="btn-premium" onclick="enterApp()">Unlock Dashboard →</button>
+    <div id="login-view" class="glass-card animate-in" style="text-align: center; margin-top: 10vh;">
+        <i data-lucide="sparkles" style="color: var(--primary); width: 48px; height: 48px; margin-bottom: 16px;"></i>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 800;">Check-In Pro</h1>
+        <p style="color: var(--text); opacity: 0.6; margin-bottom: 32px;">Master your habits in 30 days.</p>
+        <input type="text" id="username" placeholder="What should we call you?">
+        <button class="btn-primary" onclick="enterApp()">Get Started →</button>
     </div>
 
-    <div id="dashboard-view" style="display: none;">
-        <header class="card header">
+    <div id="dashboard-view" class="animate-in">
+        <header class="glass-card header">
             <div>
-                <div class="user-pill" id="user-display">Account Holder</div>
-                <div style="font-size: 22px; font-weight: 800; margin-top: 8px;">Main Dashboard</div>
+                <h2 id="greeting" style="margin: 0; font-size: 22px;">Hello, Achiever!</h2>
+                <p style="margin: 4px 0 0 0; font-size: 14px; opacity: 0.6;">Your 30-day journey is live.</p>
             </div>
-            <button class="btn-logout" onclick="location.reload()">Log Out</button>
+            <div class="controls">
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark Mode">
+                    <i data-lucide="moon" id="theme-icon"></i>
+                </button>
+                <button class="icon-btn" onclick="location.reload()" style="color: #ef4444;" title="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
         </header>
 
-        <div class="card">
-            <h3 style="margin-top:0; font-weight: 800;">Add Custom Habit</h3>
-            <div style="display:flex; gap:12px;">
-                <input type="text" id="custom-habit" placeholder="What's your next goal?" style="margin:0;">
-                <button class="btn-premium" style="width:120px; padding:0;" onclick="addNewHabit()">Add</button>
+        <div class="glass-card">
+            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="plus-circle" style="width: 20px;"></i> Add Custom Habit
+            </h3>
+            <div style="display: flex; gap: 12px;">
+                <input type="text" id="custom-habit" placeholder="e.g. 5 AM Wakeup..." style="margin-bottom: 0;">
+                <button class="btn-primary" style="width: auto;" onclick="addNewHabit()">Add</button>
             </div>
         </div>
 
-        <div class="card">
-            <h3 style="margin-top:0; font-weight: 800; margin-bottom: 30px;">Your Active 30-Day Trackers</h3>
-            <div id="habit-container">
-                </div>
-        </div>
+        <div id="habit-container">
+            </div>
 
-        <div class="card">
-            <h3 style="margin-top:0; font-weight: 800;">Live Analytics 📈</h3>
-            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 10px;">Efficiency increases as you complete daily tasks.</p>
+        <div class="glass-card">
+            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="line-chart" style="width: 20px;"></i> Performance Analytics
+            </h3>
             <div class="chart-wrap">
-                <canvas id="performanceChart"></canvas>
+                <canvas id="mainChart"></canvas>
             </div>
         </div>
     </div>
@@ -167,10 +154,25 @@
         const name = document.getElementById('username').value || "Achiever";
         document.getElementById('login-view').style.display = 'none';
         document.getElementById('dashboard-view').style.display = 'block';
-        document.getElementById('user-display').innerText = "Verified: " + name;
+        document.getElementById('greeting').innerText = `Hello, ${name}! 👋`;
         
         defaultHabits.forEach(h => createHabitUI(h));
         setupChart();
+        lucide.createIcons();
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById('theme-icon');
+        if (body.getAttribute('data-theme') === 'light') {
+            body.setAttribute('data-theme', 'dark');
+            icon.setAttribute('data-lucide', 'sun');
+        } else {
+            body.setAttribute('data-theme', 'light');
+            icon.setAttribute('data-lucide', 'moon');
+        }
+        lucide.createIcons();
+        updateChartTheme();
     }
 
     function addNewHabit() {
@@ -178,13 +180,14 @@
         if(name) {
             createHabitUI(name);
             document.getElementById('custom-habit').value = "";
+            lucide.createIcons();
         }
     }
 
     function createHabitUI(name) {
         const container = document.getElementById('habit-container');
         const section = document.createElement('div');
-        section.className = 'habit-section';
+        section.className = 'glass-card animate-in';
         
         let boxes = '';
         for(let i=1; i<=30; i++) {
@@ -192,9 +195,12 @@
         }
 
         section.innerHTML = `
-            <div class="habit-title">
-                <span>${name}</span>
-                <span class="time-badge">Pending</span>
+            <div class="habit-header">
+                <h3 style="margin: 0;">${name}</h3>
+                <div class="streak-pill">
+                    <i data-lucide="zap" style="width: 14px;"></i>
+                    <span class="streak-count">0</span> Day Streak
+                </div>
             </div>
             <div class="grid-30">${boxes}</div>
         `;
@@ -202,34 +208,31 @@
     }
 
     function checkIn(box) {
-        const timeLabel = box.closest('.habit-section').querySelector('.time-badge');
+        box.classList.toggle('active');
+        const card = box.closest('.glass-card');
+        const streakSpan = card.querySelector('.streak-count');
         
-        if(!box.classList.contains('active')) {
-            box.classList.add('active');
-            const now = new Date();
-            timeLabel.innerText = "Completed at " + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-        } else {
-            box.classList.remove('active');
-            timeLabel.innerText = "Pending";
-        }
+        // Dynamic Streak Calculation (Simple Mock)
+        const activeCount = card.querySelectorAll('.day-box.active').length;
+        streakSpan.innerText = activeCount;
 
         updateGraphLogic();
     }
 
     function setupChart() {
-        const ctx = document.getElementById('performanceChart').getContext('2d');
+        const ctx = document.getElementById('mainChart').getContext('2d');
         chart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
                 datasets: [{
                     label: 'Efficiency',
-                    data: [0, 0, 0, 0, 0, 0, 0],
-                    borderColor: '#4f46e5',
-                    backgroundColor: 'rgba(79, 70, 229, 0.05)',
+                    data: [2, 5, 4, 8, 10, 7, 12],
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
                     fill: true,
                     tension: 0.45,
-                    borderWidth: 5,
+                    borderWidth: 4,
                     pointRadius: 0
                 }]
             },
@@ -238,8 +241,8 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: { 
-                    y: { beginAtZero: true, display: false }, 
-                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { weight: '600' } } } 
+                    y: { display: false, beginAtZero: true }, 
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8' } } 
                 }
             }
         });
@@ -247,21 +250,19 @@
 
     function updateGraphLogic() {
         const totalActive = document.querySelectorAll('.day-box.active').length;
-        
-        // This math simulates a professional performance curve
-        const dynamicData = [
-            Math.max(2, totalActive - 2), 
-            Math.max(4, totalActive + 1), 
-            Math.max(3, totalActive - 1), 
-            totalActive + 5, 
-            totalActive + 3, 
-            totalActive + 8, 
-            totalActive * 2
-        ];
-
-        chart.data.datasets[0].data = dynamicData;
+        const base = [totalActive, totalActive + 2, totalActive - 1, totalActive + 4, totalActive + 6, totalActive + 3, totalActive * 1.5];
+        chart.data.datasets[0].data = base;
         chart.update();
     }
+
+    function updateChartTheme() {
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        chart.options.scales.x.ticks.color = isDark ? '#f1f5f9' : '#94a3b8';
+        chart.update();
+    }
+
+    // Initialize Icons on load
+    lucide.createIcons();
 </script>
 
 </body>
