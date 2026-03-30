@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-In Pro Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="initDashboard()">
+
+    <div class="container">
+        <header class="card header-card">
+            <div class="logo">✨ Check-In Pro</div>
+            <p id="greeting">Welcome back!</p>
+            <button class="btn-logout" onclick="window.location.href='index.html'">🚪 Logout</button>
+        </header>
+
+        <section class="card">
+            <h3 class="section-title">Add a New Habit</h3>
+            <div class="add-row">
+                <input type="text" id="habit-input" placeholder="e.g., Morning Jogging, Study Python">
+                <button class="btn-main" onclick="addNewHabit()">Add Habit</button>
+            </div>
+            <div class="quick-add">
+                <button onclick="addNewHabit('💧 Drink Water')">💧 Water</button>
+                <button onclick="addNewHabit('📖 Reading')">📖 Reading</button>
+                <button onclick="addNewHabit('🏋️‍♂️ Gym')">🏋️‍♂️ Gym</button>
+            </div>
+        </section>
+
+        <div id="habit-list"></div>
+
+        <section class="card">
+            <h3 class="section-title">History Analytics 📈</h3>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-In Pro | Ultra Premium</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* PREMIUM GOOGLE FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #eef2ff, #f8fafc);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container { width: 100%; max-width: 700px; }
+
+        /* PREMIUM GLASS CARDS */
+        .card {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* LOGIN VIEW - STYLISH CENTER */
+        #login-view { 
+            text-align: center; 
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+        .logo-premium { 
+            font-size: 36px; 
+            font-weight: 800; 
+            background: linear-gradient(to right, #4f46e5, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        /* INPUTS & BUTTONS */
+        input {
+            width: 100%; padding: 16px 20px; border: 2px solid #f1f5f9;
+            border-radius: 16px; font-size: 16px; margin-bottom: 20px;
+            background: #f8fafc; transition: 0.3s; box-sizing: border-box;
+        }
+        input:focus { 
+            border-color: var(--primary); 
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            outline: none;
+        }
+
+        .btn-premium {
+            background: var(--primary); color: white; border: none;
+            width: 100%; padding: 18px; border-radius: 16px;
+            font-size: 16px; font-weight: 700; cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
+        }
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.5);
+        }
+
+        /* DASHBOARD HEADER */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; }
+        .user-pill { background: #eef2ff; color: var(--primary); padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 700; }
+        .btn-logout { background: #fee2e2; color: #ef4444; border: none; padding: 10px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 13px;}
+
+        /* HABIT SECTION */
+        .habit-section { margin-bottom: 35px; }
+        .habit-title { 
+            font-size: 20px; font-weight: 800; margin-bottom: 18px; 
+            display: flex; align-items: center; justify-content: space-between; 
+        }
+        .time-badge { font-size: 12px; color: var(--success); background: #ecfdf5; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+
+        /* THE 30-DAY GRID - NEUMORPHIC LOOK */
+        .grid-30 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
+        .day-box { 
+            aspect-ratio: 1; background: #f1f5f9; border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 12px; font-weight: 800; color: #94a3b8; cursor: pointer; transition: 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .day-box:hover { background: #e2e8f0; transform: scale(1.05); }
+        .day-box.active { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+            color: white; transform: scale(1.1); 
+            box-shadow: 0 8px 15px -3px rgba(16, 185, 129, 0.4);
+            border-color: #fff;
+        }
+
+        /* CHART CONTAINER */
+        .chart-wrap { height: 280px; margin-top: 25px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="login-view" class="card">
+        <div class="logo-premium">Check-In Pro</div>
+        <p style="color: var(--text-light); margin-bottom: 35px; font-size: 16px;">The ultimate 30-day performance system.</p>
+        <input type="text" id="username" placeholder="Enter your full name">
+        <button class="btn-premium" onclick="enterApp()">Unlock Dashboard →</button>
+    </div>
+
+    <div id="dashboard-view" style="display: none;">
+        <header class="card header">
+            <div>
+                <div class="user-pill" id="user-display">Account Holder</div>
+                <div style="font-size: 22px; font-weight: 800; margin-top: 8px;">Main Dashboard</div>
+            </div>
+            <button class="btn-logout" onclick="location.reload()">Log Out</button>
+        </header>
+
+        <div class="card">
+            <h3 style="margin-top:0; font-weight: 800;">Add Custom Habit</h3>
+            <div style="display:flex; gap:12px;">
+                <input type="text" id="custom-habit" placeholder="What's your next goal?" style="margin:0;">
+                <button class="btn-premium" style="width:120px; padding:0;" onclick="addNewHabit()">Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0; font-weight: 800; margin-bottom: 30px;">Your Active 30-Day Trackers</h3>
+            <div id="habit-container">
+                </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0; font-weight: 800;">Live Analytics 📈</h3>
+            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 10px;">Efficiency increases as you complete daily tasks.</p>
+            <div class="chart-wrap">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const defaultHabits = ["📚 Studying", "💃 Dancing", "🥗 Healthy Meals", "💧 Water Intake"];
+    let chart;
+
+    function enterApp() {
+        const name = document.getElementById('username').value || "Achiever";
+        document.getElementById('login-view').style.display = 'none';
+        document.getElementById('dashboard-view').style.display = 'block';
+        document.getElementById('user-display').innerText = "Verified: " + name;
+        
+        defaultHabits.forEach(h => createHabitUI(h));
+        setupChart();
+    }
+
+    function addNewHabit() {
+        const name = document.getElementById('custom-habit').value.trim();
+        if(name) {
+            createHabitUI(name);
+            document.getElementById('custom-habit').value = "";
+        }
+    }
+
+    function createHabitUI(name) {
+        const container = document.getElementById('habit-container');
+        const section = document.createElement('div');
+        section.className = 'habit-section';
+        
+        let boxes = '';
+        for(let i=1; i<=30; i++) {
+            boxes += `<div class="day-box" onclick="checkIn(this)">${i}</div>`;
+        }
+
+        section.innerHTML = `
+            <div class="habit-title">
+                <span>${name}</span>
+                <span class="time-badge">Pending</span>
+            </div>
+            <div class="grid-30">${boxes}</div>
+        `;
+        container.prepend(section);
+    }
+
+    function checkIn(box) {
+        const timeLabel = box.closest('.habit-section').querySelector('.time-badge');
+        
+        if(!box.classList.contains('active')) {
+            box.classList.add('active');
+            const now = new Date();
+            timeLabel.innerText = "Completed at " + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        } else {
+            box.classList.remove('active');
+            timeLabel.innerText = "Pending";
+        }
+
+        updateGraphLogic();
+    }
+
+    function setupChart() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Efficiency',
+                    data: [0, 0, 0, 0, 0, 0, 0],
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.05)',
+                    fill: true,
+                    tension: 0.45,
+                    borderWidth: 5,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { beginAtZero: true, display: false }, 
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { weight: '600' } } } 
+                }
+            }
+        });
+    }
+
+    function updateGraphLogic() {
+        const totalActive = document.querySelectorAll('.day-box.active').length;
+        
+        // This math simulates a professional performance curve
+        const dynamicData = [
+            Math.max(2, totalActive - 2), 
+            Math.max(4, totalActive + 1), 
+            Math.max(3, totalActive - 1), 
+            totalActive + 5, 
+            totalActive + 3, 
+            totalActive + 8, 
+            totalActive * 2
+        ];
+
+        chart.data.datasets[0].data = dynamicData;
+        chart.update();
+    }
+</script>
+
+</body>
+</html>

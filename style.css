@@ -1,0 +1,53 @@
+:root {
+    --primary: #6366f1;
+    --success: #10b981;
+    --bg: #f3f4f6;
+    --text: #1f2937;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container { width: 100%; max-width: 600px; }
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    border: 1px solid #e5e7eb;
+}
+
+.header-card { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 22px; font-weight: 800; color: var(--primary); }
+
+.add-row { display: flex; gap: 10px; margin-bottom: 15px; }
+input { flex: 1; padding: 12px; border-radius: 10px; border: 2px solid #e5e7eb; font-size: 16px; }
+.btn-main { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+
+.quick-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick-add button { background: #eff6ff; color: var(--primary); border: 1px solid #dbeafe; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 13px; }
+
+/* Habit Card & 30-Day Grid */
+.habit-card { animation: slideIn 0.3s ease; }
+.habit-title { font-weight: 700; font-size: 18px; margin: 0 0 15px 0; }
+.grid-30 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.day-box { 
+    aspect-ratio: 1; background: #e5e7eb; border-radius: 6px; 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: 11px; font-weight: bold; color: #9ca3af; cursor: pointer; transition: 0.2s;
+}
+.day-box.active { background: var(--success); color: white; transform: scale(1.1); }
+
+.chart-container { height: 250px; }
+.btn-logout { background: #fee2e2; color: #dc2626; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
